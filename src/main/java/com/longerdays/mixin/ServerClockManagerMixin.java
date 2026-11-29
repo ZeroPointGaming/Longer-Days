@@ -1,0 +1,55 @@
+package com.longerdays.mixin;
+
+import net.minecraft.core.Holder;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.clock.ServerClockManager;
+import net.minecraft.world.clock.WorldClock;
+import net.minecraft.world.clock.WorldClocks;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * Vanilla: one day cycle is 24000 clock ticks at 20 ticks/second = 20 minutes,
+ * split into day (0..12000) and night (12000..24000), 10 minutes each.
+ *
+ * This mod changes how fast the overworld clock runs depending on the phase:
+ *   day   -> 0.25x  (12000 ticks / 0.25 = 48000 real ticks = 40 minutes)
+ *   night -> 1.0x   (12000 ticks           = 12000 real ticks = 10 minutes)
+ *
+ * It uses the clock's built-in rate, which vanilla saves and syncs to clients,
+ * so the sun and moon move smoothly on the client without any client-side code.
+ */
+@Mixin(ServerClockManager.class)
+public abstract class ServerClockManagerMixin {
+	@Unique private static final long DAY_LENGTH_TICKS = 24000L;
+	@Unique private static final long NIGHT_START = 12000L;
+	@Unique private static final float DAY_RATE = 0.25F;   // 40 minutes of daytime
+	@Unique private static final float NIGHT_RATE = 1.0F;  // 10 minutes of night
+
+	@Shadow private MinecraftServer server;
+
+	@Shadow public abstract long getTotalTicks(Holder<WorldClock> definition);
+
+	@Shadow public abstract void setRate(Holder<WorldClock> clock, float rate);
+
+	@Unique private float longerdays$appliedRate = Float.NaN;
+
+	@Inject(method = "tick", at = @At("HEAD"))
+	private void longerdays$adjustRate(CallbackInfo ci) {
+		if (this.server == null) {
+			return;
+		}
+		Holder<WorldClock> overworld = this.server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
+		long timeOfDay = Math.floorMod(this.getTotalTicks(overworld), DAY_LENGTH_TICKS);
+		float wanted = timeOfDay < NIGHT_START ? DAY_RATE : NIGHT_RATE;
+		if (wanted != this.longerdays$appliedRate) {
+			// setRate saves the value and sends it to every player, so only call it on a phase change.
+			this.setRate(overworld, wanted);
+			this.longerdays$appliedRate = wanted;
+		}
+	}
+}

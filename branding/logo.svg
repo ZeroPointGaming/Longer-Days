@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#1e1640"/>
+      <stop offset="1" stop-color="#0d0b1a"/>
+    </radialGradient>
+    <linearGradient id="dayArc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="0.5" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#e9d5ff"/>
+      <stop offset="0.35" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <!-- Tile -->
+  <rect x="8" y="8" width="496" height="496" rx="96" fill="url(#bg)"/>
+  <rect x="8" y="8" width="496" height="496" rx="96" fill="none" stroke="#7c3aed" stroke-opacity="0.45" stroke-width="4"/>
+
+  <!-- Clock ring: 80% day (40 min), 20% night (10 min) -->
+  <g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-width="24">
+    <path d="M 136.4 403.6 A 190 190 0 1 1 375.6 403.6" stroke="url(#dayArc)"/>
+    <path d="M 359.5 415.4 A 190 190 0 0 1 152.5 415.4" stroke="#06b6d4"/>
+  </g>
+
+  <!-- Sun halo -->
+  <circle cx="256" cy="246" r="86" fill="#a855f7" opacity="0.55" filter="url(#softGlow)"/>
+
+  <!-- Circuit-trace rays ending in nodes -->
+  <g stroke="#c084fc" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#glow)">
+    <path d="M256 152 V112"/>
+    <path d="M322 180 L346 156 H366"/>
+    <path d="M350 246 H392"/>
+    <path d="M322 312 L346 336"/>
+    <path d="M190 312 L166 336"/>
+    <path d="M162 246 H120"/>
+    <path d="M190 180 L166 156 H146"/>
+  </g>
+  <g fill="#0d0b1a" stroke="#d8b4fe" stroke-width="6">
+    <circle cx="256" cy="100" r="11"/>
+    <circle cx="378" cy="156" r="11"/>
+    <circle cx="404" cy="246" r="11"/>
+    <circle cx="354" cy="344" r="10"/>
+    <circle cx="158" cy="344" r="10"/>
+    <circle cx="108" cy="246" r="11"/>
+    <circle cx="134" cy="156" r="11"/>
+  </g>
+
+  <!-- Sun core -->
+  <circle cx="256" cy="246" r="78" fill="url(#sun)" stroke="#e9d5ff" stroke-opacity="0.6" stroke-width="3"/>
+  <ellipse cx="232" cy="214" rx="34" ry="20" fill="#ffffff" opacity="0.28" transform="rotate(-30 232 214)"/>
+
+  <!-- Moon on the night arc -->
+  <circle cx="256" cy="446" r="34" fill="#0d0b1a"/>
+  <path d="M 268 424 A 23 23 0 1 0 270 468 A 18 18 0 1 1 268 424 Z" fill="#06b6d4" filter="url(#glow)"/>
+
+  <!-- Sparkles -->
+  <g fill="#ddd6fe">
+    <path d="M78 54 Q82 74 102 78 Q82 82 78 102 Q74 82 54 78 Q74 74 78 54 Z"/>
+    <path d="M440 50 Q443 63 456 66 Q443 69 440 82 Q437 69 424 66 Q437 63 440 50 Z" opacity="0.85"/>
+    <path d="M444 420 Q446 430 456 432 Q446 434 444 444 Q442 434 432 432 Q442 430 444 420 Z" opacity="0.7"/>
+    <path d="M68 424 Q70 432 78 434 Q70 436 68 444 Q66 436 58 434 Q66 432 68 424 Z" opacity="0.6"/>
+  </g>
+</svg>

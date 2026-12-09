@@ -19,14 +19,14 @@
 
 ## Requirements
 
-- Minecraft **26.2**
+- Minecraft **26.3** (Longer Days 1.1.0). For Minecraft 26.2, use Longer Days 1.0.0.
 - Fabric Loader **0.20.1** or newer
 - Java 25 (included with the Minecraft launcher)
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.2.
-2. Drop `longer-days-1.0.0.jar` into your `mods` folder.
+1. Install [Fabric Loader](https://fabricmc.net/use/) for your Minecraft version.
+2. Drop the matching jar (`longer-days-1.1.0.jar` for 26.3, `longer-days-1.0.0.jar` for 26.2) into your `mods` folder.
 3. Launch the game. That's it.
 
 For servers, put the jar in the server's `mods` folder.
@@ -34,13 +34,16 @@ For servers, put the jar in the server's `mods` folder.
 ## Good to Know
 
 - Only the Overworld's day cycle changes. The End is untouched.
-- Uninstalling partway through a day can leave that world's daytime running slowly until the next night begins. Remove the mod at night, or let one night pass, to return to normal.
+- The world saves the clock's speed. If you uninstall the mod during the day, daytime keeps running slowly. Remove the mod at night, or run `/time rate 1` afterwards, to return to normal.
 
 ## Testing
 
 `./gradlew runClientGameTest` opens a real Minecraft window, creates a test world and runs `src/gametest/java/com/longerdays/test/LongerDaysTest.java`. It checks that 400 game ticks move the Overworld clock 100 ticks at noon and 400 at midnight, saves a screenshot of each to `build/run/clientGameTest/screenshots`, and fails the build if either number is wrong. It takes about a minute. Fabric API is used only by the tests; the mod itself doesn't need it.
 
 ## Changelog
+
+### 1.1.0
+- Updated for Minecraft 26.3. No gameplay changes.
 
 ### 1.0.0
 - Initial release: 40-minute days and 10-minute nights for Minecraft 26.2.

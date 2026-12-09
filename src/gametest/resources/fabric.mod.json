@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"id": "longerdays-test",
+	"version": "1.0.0",
+	"name": "Longer Days Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["com.longerdays.test.LongerDaysTest"]
+	}
+}

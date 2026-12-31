@@ -19,14 +19,14 @@
 
 ## Requirements
 
-- Minecraft **26.3** (Longer Days 1.1.0). For Minecraft 26.2, use Longer Days 1.0.0.
+- Minecraft **26.4 / 26.4.1** (Longer Days 1.2.0). For Minecraft 26.3, use Longer Days 1.1.0. For Minecraft 26.2, use Longer Days 1.0.0.
 - Fabric Loader **0.20.1** or newer
 - Java 25 (included with the Minecraft launcher)
 
 ## Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for your Minecraft version.
-2. Drop the matching jar (`longer-days-1.1.0.jar` for 26.3, `longer-days-1.0.0.jar` for 26.2) into your `mods` folder.
+2. Drop the matching jar (`longer-days-1.2.0.jar` for 26.4 / 26.4.1, `longer-days-1.1.0.jar` for 26.3, `longer-days-1.0.0.jar` for 26.2) into your `mods` folder.
 3. Launch the game. That's it.
 
 For servers, put the jar in the server's `mods` folder.
@@ -41,6 +41,9 @@ For servers, put the jar in the server's `mods` folder.
 `./gradlew runClientGameTest` opens a real Minecraft window, creates a test world and runs `src/gametest/java/com/longerdays/test/LongerDaysTest.java`. It checks that 400 game ticks move the Overworld clock 100 ticks at noon and 400 at midnight, saves a screenshot of each to `build/run/clientGameTest/screenshots`, and fails the build if either number is wrong. It takes about a minute. Fabric API is used only by the tests; the mod itself doesn't need it.
 
 ## Changelog
+
+### 1.2.0
+- Updated for Minecraft 26.4 and 26.4.1. No gameplay changes.
 
 ### 1.1.0
 - Updated for Minecraft 26.3. No gameplay changes.
